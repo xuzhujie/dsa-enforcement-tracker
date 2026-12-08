@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T20:59:45.528548+00:00",
+  "updated_at": "2026-12-08T19:45:19.423119+00:00",
   "runs": [
     {
       "run_id": "run-c64b6c09e86baf3b88ff",
@@ -134,6 +134,14 @@
       "source_type": "EC Press Corner RSS",
       "started_at": "2026-12-07T20:59:45.028510+00:00",
       "finished_at": "2026-12-07T20:59:45.528548+00:00",
+      "items_found": 0,
+      "status": "success"
+    },
+    {
+      "run_id": "run-fbcdcbff02321ce54541",
+      "source_type": "EC Press Corner RSS",
+      "started_at": "2026-12-08T19:45:19.074938+00:00",
+      "finished_at": "2026-12-08T19:45:19.423119+00:00",
       "items_found": 0,
       "status": "success"
     }
