@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T20:30:32.642488+00:00",
+  "updated_at": "2026-12-16T18:22:04.117803+00:00",
   "items": [
     {
       "review_id": "review-url-3eb230ab9525af94c10a",
@@ -22,6 +22,17 @@
       "evidence_snapshot": "European Commission Press release Brussels, 30 Nov 2026 Today, the European Commission secured commitments from Meta to empower EU users of Instagram and Facebook with easily accessible notice-and-action mechanisms and internal complaints handling systems, as required by the Digital Services Act (DSA).",
       "status": "pending",
       "created_at": "2026-11-30T20:30:32.642488+00:00"
+    },
+    {
+      "review_id": "review-url-2db1020e7ab78ea1596b",
+      "item_key": "url-2db1020e7ab78ea1596b",
+      "title": "Commission publishes guidelines on trusted flaggers under Digital Services Act",
+      "link": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2849",
+      "published_at": "2026-12-16",
+      "source_type": "EC Press Corner RSS",
+      "evidence_snapshot": "European Commission Press release Brussels, 16 Dec 2026 Today, the Commission has adopted guidelines on trusted flaggers under the Digital Services Act (DSA), strengthening the DSA's objective to combat the dissemination of illegal content online, such as hate speech, terrorist content and child sexual abuse material.",
+      "status": "pending",
+      "created_at": "2026-12-16T18:22:04.117803+00:00"
     }
   ]
 }
