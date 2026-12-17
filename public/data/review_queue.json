@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T18:22:04.117803+00:00",
+  "updated_at": "2026-12-17T14:36:36.423633+00:00",
   "items": [
     {
       "review_id": "review-url-3eb230ab9525af94c10a",
@@ -33,6 +33,17 @@
       "evidence_snapshot": "European Commission Press release Brussels, 16 Dec 2026 Today, the Commission has adopted guidelines on trusted flaggers under the Digital Services Act (DSA), strengthening the DSA's objective to combat the dissemination of illegal content online, such as hate speech, terrorist content and child sexual abuse material.",
       "status": "pending",
       "created_at": "2026-12-16T18:22:04.117803+00:00"
+    },
+    {
+      "review_id": "review-url-ce9aa774096457d07d0d",
+      "item_key": "url-ce9aa774096457d07d0d",
+      "title": "Daily News 17 / 12 / 2026",
+      "link": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2873",
+      "published_at": "2026-12-17",
+      "source_type": "EC Press Corner RSS",
+      "evidence_snapshot": "European Commission Daily news Brussels, 17 Dec 2026 Commission fines TikTok €1.91 billion for breaching the Digital Services Act Today, the Commission fined TikTok €1.91 billion for breaching the Digital Services...",
+      "status": "pending",
+      "created_at": "2026-12-17T14:36:36.423633+00:00"
     }
   ]
 }

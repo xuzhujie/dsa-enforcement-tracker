@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-16T18:22:04.117803+00:00",
+  "updated_at": "2026-12-17T14:36:36.423633+00:00",
   "source": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
   "items": [
+    {
+      "title": "Daily News 17 / 12 / 2026",
+      "title_zh": "Daily News 17 / 12 / 2026",
+      "link": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2873",
+      "date": "2026-12-17",
+      "published_at": "2026-12-17",
+      "summary": "European Commission Daily news Brussels, 17 Dec 2026 Commission fines TikTok €1.91 billion for breaching the Digital Services Act Today, the Commission fined TikTok €1.91 billion for breaching the Digital Services...",
+      "summary_zh": "European Commission Daily news Brussels, 17 Dec 2026 Commission fines TikTok €1.91 billion for breaching the Digital Services Act Today, the Commission fined TikTok €1.91 billion for breaching the Digital Services...",
+      "source_type": "EC Press Corner RSS",
+      "source_url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+      "item_key": "url-ce9aa774096457d07d0d"
+    },
     {
       "title": "Commission publishes guidelines on trusted flaggers under Digital Services Act",
       "title_zh": "Commission publishes guidelines on trusted flaggers under Digital Services Act",
