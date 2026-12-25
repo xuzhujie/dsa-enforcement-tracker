@@ -1,4 +1,4 @@
-import { CATEGORY_META, type Bilingual, type CaseCategory, type DsaCase } from './cases'
+import { CATEGORY_META, fineDecisionDate, type Bilingual, type CaseCategory, type DsaCase } from './cases'
 
 export interface AttentionItem {
   id: string
@@ -27,7 +27,7 @@ export function getDashboardMetrics(items: DsaCase[]): DashboardMetrics {
   const decisions = items.filter((item) => item.category === 'decision' && item.fine != null)
   const fineByYear = new Map<string, number>()
   decisions.forEach((item) => {
-    const year = item.latestDate.slice(0, 4)
+    const year = fineDecisionDate(item)?.slice(0, 4) ?? 'Unknown'
     fineByYear.set(year, (fineByYear.get(year) ?? 0) + (item.fine ?? 0))
   })
   let cumulative = 0

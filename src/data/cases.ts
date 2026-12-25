@@ -13,6 +13,8 @@ export interface SourceRef {
 }
 
 export interface EventItem {
+  event_id: string
+  source_url?: string
   date: string
   label: Bilingual
   description: Bilingual
@@ -33,6 +35,7 @@ export interface DsaCase {
   case_type: string
   stage: Bilingual
   fine: number | null
+  fine_decision_date?: string
   first_date: string
   latest_date: string
   risk_level: RiskLevel
@@ -197,9 +200,9 @@ export const cases: DsaCase[] = [
       { zh: '需要把官方原文中的事实与内部控制证据逐项对应。', en: 'Official findings should be mapped claim-by-claim to internal control evidence.' },
     ],
     events: [
-      { date: '2025-10-24', label: { zh: '发出初步认定', en: 'Preliminary findings issued' }, description: { zh: '初步认定涉及研究者数据访问及透明度义务。', en: 'Preliminary findings covered researcher access and transparency obligations.' }, kind: 'finding' },
-      { date: '2024-04-30', label: { zh: '启动正式程序', en: 'Formal proceedings opened' }, description: { zh: '针对 Facebook 与 Instagram 的 DSA 合规性启动程序。', en: 'Proceedings opened into Facebook and Instagram compliance.' }, kind: 'proceeding' },
-      { date: '2024-03-19', label: { zh: '发出信息请求', en: 'Request for information sent' }, description: { zh: '收集平台风险缓解和内容治理资料。', en: 'Information requested on risk mitigation and content governance.' }, kind: 'rfi' },
+      { event_id: 'ec-meta-2024-2025-10-24-1', date: '2025-10-24', label: { zh: '发出初步认定', en: 'Preliminary findings issued' }, description: { zh: '初步认定涉及研究者数据访问及透明度义务。', en: 'Preliminary findings covered researcher access and transparency obligations.' }, kind: 'finding' },
+      { event_id: 'ec-meta-2024-2024-04-30-2', date: '2024-04-30', label: { zh: '启动正式程序', en: 'Formal proceedings opened' }, description: { zh: '针对 Facebook 与 Instagram 的 DSA 合规性启动程序。', en: 'Proceedings opened into Facebook and Instagram compliance.' }, kind: 'proceeding' },
+      { event_id: 'ec-meta-2024-2024-03-19-3', date: '2024-03-19', label: { zh: '发出信息请求', en: 'Request for information sent' }, description: { zh: '收集平台风险缓解和内容治理资料。', en: 'Information requested on risk mitigation and content governance.' }, kind: 'rfi' },
     ],
     sources: [
       { label: { zh: '欧委会：Meta / TikTok 初步认定', en: 'EC: preliminary findings for Meta / TikTok' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktok-and-meta-breach-their-transparency-obligations-under-digital' },
@@ -227,6 +230,7 @@ export const cases: DsaCase[] = [
     last_verified_at: DATA_AS_OF,
     stage: { zh: '不合规决定 / 罚款', en: 'Non-compliance decision / fine' },
     fine: 120,
+    fine_decision_date: '2025-12-05',
     openedDate: '2023-12-18',
     openedLabel: { zh: '启动正式程序', en: 'Formal proceedings opened' },
     latestDate: '2025-12-05',
@@ -242,9 +246,9 @@ export const cases: DsaCase[] = [
       { zh: '后续行动计划承诺改善广告库搜索和研究者 API 访问。', en: 'A follow-up action plan committed to better ad search and researcher API access.' },
     ],
     events: [
-      { date: '2026-07-16', label: { zh: '接受 X 行动计划', en: 'X action plan accepted' }, description: { zh: '后续计划覆盖广告库与研究者数据访问。', en: 'Follow-up plan covered ad repository and researcher access.' }, kind: 'remedy' },
-      { date: '2025-12-05', label: { zh: '作出 €1.2 亿罚款决定', en: '€120m fine issued' }, description: { zh: '首个 DSA 不合规决定。', en: 'First DSA non-compliance decision.' }, kind: 'decision' },
-      { date: '2024-07-12', label: { zh: '发出初步认定', en: 'Preliminary findings sent' }, description: { zh: '涉及蓝色认证、广告透明度和研究者访问。', en: 'Covered the blue checkmark, ad transparency and researcher access.' }, kind: 'finding' },
+      { event_id: 'ec-x-2023-2026-07-16-1', date: '2026-07-16', label: { zh: '接受 X 行动计划', en: 'X action plan accepted' }, description: { zh: '后续计划覆盖广告库与研究者数据访问。', en: 'Follow-up plan covered ad repository and researcher access.' }, kind: 'remedy' },
+      { event_id: 'ec-x-2023-2025-12-05-2', date: '2025-12-05', label: { zh: '作出 €1.2 亿罚款决定', en: '€120m fine issued' }, description: { zh: '首个 DSA 不合规决定。', en: 'First DSA non-compliance decision.' }, kind: 'decision' },
+      { event_id: 'ec-x-2023-2024-07-12-3', date: '2024-07-12', label: { zh: '发出初步认定', en: 'Preliminary findings sent' }, description: { zh: '涉及蓝色认证、广告透明度和研究者访问。', en: 'Covered the blue checkmark, ad transparency and researcher access.' }, kind: 'finding' },
     ],
     sources: [
       { label: { zh: '欧委会：X €1.2 亿罚款', en: 'EC: €120m fine for X' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-fines-x-eu120-million-under-digital-services-act' },
@@ -254,46 +258,53 @@ export const cases: DsaCase[] = [
   {
     id: 'ec-tiktok-2025',
     case_id: 'ec-tiktok-2025',
-    title: { zh: 'TikTok：透明度、研究者访问与未成年人保护', en: 'TikTok: transparency, researcher access & minors' },
+    title: { zh: "TikTok：成瘾性设计罚款与其他监管议题", en: "TikTok: addictive-design fine and other workstreams" },
     entity: { zh: 'TikTok Technology Limited', en: 'TikTok Technology Limited' },
     platforms: ['TikTok'],
     authority: { zh: '欧盟委员会（EC）', en: 'European Commission (EC)' },
     country: { zh: '爱尔兰', en: 'Ireland' },
     designation: 'VLOP',
     articles: ['Art. 28', 'Art. 34–35', 'Art. 39–40'],
-    category: 'proceeding',
-    case_type: 'formal_proceeding',
-    first_date: '2024-02-17',
-    latest_date: '2026-07-24',
+    category: 'decision',
+    case_type: 'decision_and_fine',
+    first_date: '2024-02-19',
+    latest_date: '2026-12-17',
     risk_level: 'high',
-    source_url: 'https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktok-and-meta-breach-their-transparency-obligations-under-digital',
-    source_type: ['EC formal proceeding', 'EC preliminary findings'],
-    evidence_snapshot: { zh: '透明度与研究者访问初步认定，未成年人工作流另行跟踪。', en: 'Preliminary findings on transparency and researcher access; minor-safety workstream tracked separately.' },
-    last_verified_at: DATA_AS_OF,
-    stage: { zh: '初步认定', en: 'Preliminary findings' },
-    fine: null,
+    source_url: 'https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act',
+    source_type: ['EC formal proceeding', 'EC preliminary findings', 'EC non-compliance decision'],
+    evidence_snapshot: { zh: "2026年2月6日初步认定、12月17日非合规决定及罚款官源（IP/26/2854）；其他议题单独记录。未知具体罚款决定编号、支付与上诉状态。", en: "Official February 6 preliminary findings and December 17 non-compliance decision announcement (IP/26/2854); other workstreams remain separate. Exact fine decision number, payment and appeal status unverified." },
+    last_verified_at: '2026-12-25',
+    stage: { zh: "成瘾性设计不合规决定；其他议题分别跟踪", en: "Addictive-design non-compliance decision; other workstreams tracked separately" },
+    fine: 1910,
+    fine_decision_date: '2026-12-17',
     openedDate: '2024-02-19',
-    openedLabel: { zh: '登记调查工作流', en: 'Investigation workstream logged' },
-    latestDate: '2026-07-24',
-    deadline: { zh: '回应研究者访问和透明度认定', en: 'Respond to researcher-access and transparency findings' },
-    status: { zh: '初步认定已发出；其他调查继续', en: 'Preliminary findings issued; other workstreams continue' },
-    summary: { zh: '欧委会正在评估 TikTok 的透明度、研究者访问和未成年人风险控制。', en: 'The Commission is assessing TikTok’s transparency, researcher access and risk controls for minors.' },
-    businessImpact: { zh: '影响研究者准入、广告库字段、未成年人保护和风险评估留痕。', en: 'Potential impact on researcher onboarding, ad repository fields, minor-safety controls and risk records.' },
+    openedLabel: { zh: "启动正式程序", en: "Formal proceedings opened" },
+    latestDate: '2026-12-17',
+    deadline: { zh: "2027年5月底提交成瘾性设计整改行动计划；非完成整改日。", en: "Action plan due end of May 2027; not the implementation date." },
+    status: { zh: "19.1亿欧元罚款已裁定；支付、上诉和最终全文未核。其他议题未因本决定结案。", en: "€1.91bn fine imposed; payment, appeal and full text not verified. Other workstreams not closed by this decision." },
+    summary: { zh: "欧委会12月17日依据DSA第34、35条就成瘾性设计风险评估与缓解不足作出19.1亿欧元罚款决定，属于2024年2月19日启动的程序。未成年人账号、研究者访问、推荐系统有害兔子洞效应等议题分别跟踪。", en: "The Commission imposed a €1.91bn fine on December 17 under DSA Articles 34 and 35 for inadequate assessment and mitigation of addictive-design risks, within the proceedings opened February 19, 2024. Separate minor-account, researcher-access and recommender rabbit-hole workstreams are not resolved by this decision." },
+    businessImpact: { zh: "核验系统性风险评估、有效使用间歇、未成年人夜间保护与实际整改证据；不推定付款或法律救济结束。", en: "Review systemic risk assessments, effective usage breaks, night-time safeguards for minors, and remediation evidence; do not infer payment or finality." },
     owner: { zh: 'T&S Policy（EU）', en: 'T&S Policy (EU)' },
-    nextAction: { zh: '把未成年人工作流与 DSA 认定交叉核对', en: 'Reconcile minor-safety workstream with DSA findings' },
+    nextAction: { zh: "追踪5月底行动计划、后续决定全文及落实证据；定期罚款仅为条件性后果。", en: "Track the end-May action plan, published decision and implementation evidence; periodic penalties are conditional." },
     keyPoints: [
       { zh: '涉及第 28 条未成年人保护以及第 39–40 条透明度义务。', en: 'Scope includes Article 28 minor protection and Articles 39–40 transparency duties.' },
-      { zh: '目前没有最终罚款决定。', en: 'No final fine decision has been issued.' },
+      { zh: "2026年12月17日罚款针对成瘾性设计，不应合并未成年人默认设置等独立议题；未核实付款、上诉或定期罚款。", en: "The December 17 fine concerns addictive design only; other workstreams remain distinct. Payment, appeal and periodic penalties are not verified." },
     ],
     events: [
-      { date: '2026-07-24', label: { zh: '未成年人账户安全初步认定', en: 'Preliminary findings on minor-account safety' }, description: { zh: '欧委会认为未成年人公开账户的默认设置与推荐范围需要调整。', en: 'The Commission considered default visibility and recommendation settings for minors’ public accounts insufficient.' }, kind: 'finding' },
-      { date: '2025-10-24', label: { zh: '发出初步认定', en: 'Preliminary findings issued' }, description: { zh: '涉及研究者数据访问和透明度。', en: 'Covered researcher access and transparency.' }, kind: 'finding' },
-      { date: '2024-02-17', label: { zh: '发出推荐系统信息请求', en: 'Recommender-systems RFI' }, description: { zh: '要求说明推荐系统设计及相关风险。', en: 'Requested information on recommender-system design and risks.' }, kind: 'rfi' },
+      { event_id: 'ec-tiktok-2025-addictive-design-decision-2026-12-17', date: '2026-12-17', label: { zh: "成瘾性设计不合规决定及19.1亿欧元罚款", en: "Addictive-design non-compliance decision and €1.91bn fine" }, description: { zh: "依据第34、35条作出正式决定；截至2027年5月底提交行动计划，定期罚款仅为不遵守时可能发生的后果。", en: "Decision under Articles 34 and 35; action plan due end May 2027, periodic penalties conditional on non-compliance." }, kind: 'decision', source_url: 'https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf' },
+      { event_id: 'ec-tiktok-2025-addictive-design-preliminary-2026-02-06', date: '2026-02-06', label: { zh: "成瘾性设计初步认定", en: "Preliminary findings on addictive design" }, description: { zh: "初步认定不预断最终结果；后续12月17日决定单列。", en: "Preliminary findings did not prejudge the outcome; December 17 decision is recorded separately." }, kind: 'finding', source_url: 'https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act' },
+      { event_id: 'ec-tiktok-2025-2026-07-24-1', date: '2026-07-24', label: { zh: '未成年人账户安全初步认定', en: 'Preliminary findings on minor-account safety' }, description: { zh: '欧委会认为未成年人公开账户的默认设置与推荐范围需要调整。', en: 'The Commission considered default visibility and recommendation settings for minors’ public accounts insufficient.' }, kind: 'finding' },
+      { event_id: 'ec-tiktok-2025-2025-10-24-2', date: '2025-10-24', label: { zh: '发出初步认定', en: 'Preliminary findings issued' }, description: { zh: '涉及研究者数据访问和透明度。', en: 'Covered researcher access and transparency.' }, kind: 'finding' },
+      { event_id: 'ec-tiktok-2025-2024-02-17-3', date: '2024-02-19', label: { zh: "启动正式程序（旧记录纠正）", en: "Formal proceedings opened (legacy record corrected)" }, description: { zh: "此前登记为2月17日推荐系统信息请求，未找到相应官源；保留原不透明ID，明确更正为2月19日正式启动程序，不作为新事件。", en: "The former February 17 recommender RFI label lacked matching official evidence. Retain its opaque legacy ID and explicitly correct it to the confirmed February 19 opening; no new event counted." }, kind: 'proceeding', source_url: 'https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-tiktok-under-digital-services-act' },
     ],
     sources: [
-      { label: { zh: '欧委会：TikTok / Meta 初步认定', en: 'EC: preliminary findings for TikTok / Meta' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktok-and-meta-breach-their-transparency-obligations-under-digital' },
-      { label: { zh: '欧委会：TikTok 未成年人账户安全初步认定', en: 'EC: TikTok minor-account safety preliminary findings' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-preliminary-finds-tiktok-breach-digital-services-act-failing-ensure-safe-accounts-minors' },
-      { label: { zh: 'VLOP / VLOSE 名单', en: 'VLOP / VLOSE register' }, url: sourceVlops },
+      { label: { zh: '欧委会：TikTok / Meta 初步认定', en: 'EC: preliminary findings for TikTok / Meta' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktok-and-meta-breach-their-transparency-obligations-under-digital', last_verified_at: '2026-11-20' },
+      { label: { zh: '欧委会：TikTok 未成年人账户安全初步认定', en: 'EC: TikTok minor-account safety preliminary findings' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-preliminary-finds-tiktok-breach-digital-services-act-failing-ensure-safe-accounts-minors', last_verified_at: '2026-11-20' },
+      { label: { zh: 'VLOP / VLOSE 名单', en: 'VLOP / VLOSE register' }, url: sourceVlops, last_verified_at: '2026-11-20' },
+      { label: { zh: "欧委会：正式程序启动", en: "EC: formal proceedings opened" }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-tiktok-under-digital-services-act', last_verified_at: '2026-12-25' },
+      { label: { zh: "欧委会：成瘾性设计初步认定", en: "EC: addictive-design preliminary findings" }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act', last_verified_at: '2026-12-25' },
+      { label: { zh: "欧委会：罚款官方新闻稿 IP/26/2854", en: "EC: fine press release IP/26/2854" }, url: 'https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf', last_verified_at: '2026-12-25' },
+      { label: { zh: "欧委会：罚款公布页", en: "EC: fine announcement" }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act', last_verified_at: '2026-12-25' },
     ],
   },
   {
@@ -331,7 +342,7 @@ export const cases: DsaCase[] = [
       { zh: '关联第 30 条交易者可追溯性和第 34–35 条系统性风险义务。', en: 'Linked to Article 30 trader traceability and Articles 34–35 systemic-risk duties.' },
     ],
     events: [
-      { date: '2025-09-23', label: { zh: '发出金融诈骗 RFI', en: 'Financial-scams RFI sent' }, description: { zh: '覆盖 Apple、Booking.com、Google 和 Microsoft。', en: 'Covered Apple, Booking.com, Google and Microsoft.' }, kind: 'rfi' },
+      { event_id: 'ec-financial-scams-2025-2025-09-23-1', date: '2025-09-23', label: { zh: '发出金融诈骗 RFI', en: 'Financial-scams RFI sent' }, description: { zh: '覆盖 Apple、Booking.com、Google 和 Microsoft。', en: 'Covered Apple, Booking.com, Google and Microsoft.' }, kind: 'rfi' },
     ],
     sources: [
       { label: { zh: '欧委会：金融诈骗 RFI', en: 'EC: financial-scams RFI' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-requests-information-under-digital-services-act-apple-bookingcom-google-and-microsoft-financial-scams' },
@@ -373,8 +384,8 @@ export const cases: DsaCase[] = [
       { zh: '属于整改闭环，不应与新的案件重复计数。', en: 'This is a remediation workstream and should not be double-counted as a new case.' },
     ],
     events: [
-      { date: '2026-07-16', label: { zh: '接受行动计划', en: 'Action plan accepted' }, description: { zh: '确认广告库与研究者访问整改方向。', en: 'Confirmed remediation direction for ads and researcher access.' }, kind: 'remedy' },
-      { date: '2025-12-05', label: { zh: '关联不合规决定', en: 'Linked to non-compliance decision' }, description: { zh: '从罚款决定建立后续整改记录。', en: 'Follow-up record created from the fine decision.' }, kind: 'review' },
+      { event_id: 'ec-x-commitment-2026-2026-07-16-1', date: '2026-07-16', label: { zh: '接受行动计划', en: 'Action plan accepted' }, description: { zh: '确认广告库与研究者访问整改方向。', en: 'Confirmed remediation direction for ads and researcher access.' }, kind: 'remedy' },
+      { event_id: 'ec-x-commitment-2026-2025-12-05-2', date: '2025-12-05', label: { zh: '关联不合规决定', en: 'Linked to non-compliance decision' }, description: { zh: '从罚款决定建立后续整改记录。', en: 'Follow-up record created from the fine decision.' }, kind: 'review' },
     ],
     sources: [
       { label: { zh: '欧委会：接受 X 行动计划', en: 'EC: X action plan accepted' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-accepts-xs-action-plan-comply-digital-services-act' },
@@ -415,8 +426,8 @@ export const cases: DsaCase[] = [
       { zh: 'VLOP/VLOSE 的增强义务仍由欧委会承担核心监督职能。', en: 'The Commission retains core supervision for enhanced VLOP/VLOSE duties.' },
     ],
     events: [
-      { date: '2025-05-15', label: { zh: '转入欧盟法院阶段', en: 'Referred to the Court of Justice' }, description: { zh: '成员国 DSC 义务进入司法阶段。', en: 'Proceedings moved into the judicial phase.' }, kind: 'review' },
-      { date: '2024-07-02', label: { zh: '发出正式通知', en: 'Formal notices sent' }, description: { zh: '关于 DSC 义务启动程序。', en: 'Proceedings opened over DSC obligations.' }, kind: 'proceeding' },
+      { event_id: 'ec-dsc-referral-2025-2025-05-15-1', date: '2025-05-15', label: { zh: '转入欧盟法院阶段', en: 'Referred to the Court of Justice' }, description: { zh: '成员国 DSC 义务进入司法阶段。', en: 'Proceedings moved into the judicial phase.' }, kind: 'review' },
+      { event_id: 'ec-dsc-referral-2025-2024-07-02-2', date: '2024-07-02', label: { zh: '发出正式通知', en: 'Formal notices sent' }, description: { zh: '关于 DSC 义务启动程序。', en: 'Proceedings opened over DSC obligations.' }, kind: 'proceeding' },
     ],
     sources: [
       { label: { zh: 'DSC 官方页面', en: 'Digital Services Coordinators' }, url: sourceDsc },
@@ -436,37 +447,40 @@ export const cases: DsaCase[] = [
     category: 'decision',
     case_type: 'decision_and_remedy',
     first_date: '2024-03-14',
-    latest_date: '2026-07-20',
+    latest_date: '2026-12-16',
     risk_level: 'high',
     source_url: 'https://digital-strategy.ec.europa.eu/en/news/commission-fines-aliexpress-eu550-million-breaching-digital-services-act',
-    source_type: ['EC formal proceeding', 'EC binding commitments', 'EC non-compliance decision'],
+    source_type: ['EC formal proceeding','EC binding commitments','EC non-compliance decision','EC action-plan acceptance'],
     evidence_snapshot: { zh: '正式程序、2025 年绑定承诺与 2026 年罚款决定，整改执行证据持续跟踪。', en: 'Formal proceedings, binding commitments in 2025 and the 2026 fine decision; remediation evidence remains under review.' },
-    last_verified_at: DATA_AS_OF,
-    stage: { zh: '不合规决定 / 承诺整改', en: 'Non-compliance decision / remediation' },
+    last_verified_at: '2026-12-25',
+    stage: { zh: "罚款决定后行动计划获接受", en: "Post-decision action plan accepted" },
     fine: 550,
+    fine_decision_date: '2026-07-20',
     openedDate: '2024-03-14',
     openedLabel: { zh: '启动正式程序', en: 'Formal proceedings opened' },
-    latestDate: '2026-07-20',
-    deadline: { zh: '执行罚款决定并持续提交承诺实施证据', en: 'Implement the decision and continue commitment evidence reporting' },
-    status: { zh: '罚款决定已作出；承诺与整改执行中', en: 'Fine decision issued; commitments and remediation in progress' },
+    latestDate: '2026-12-16',
+    deadline: { zh: "2027年9月4日前实施行动计划；实际实施后六个月内提交独立审计报告，随后一个月内跟进报告。", en: "Implement by September 4, 2027; provide independent audit within six months after actual implementation and follow up within one month as specified." },
+    status: { zh: "5.5亿欧元原罚款不变，12月16日整改计划获接受；实施与支付尚未核实。", en: "Existing €550m fine unchanged; action plan accepted December 16. Implementation and payment not verified." },
     summary: { zh: '欧委会先后评估 AliExpress 的风险治理、内容举报、广告与推荐透明度、商家可追溯性及研究者访问，最终就非法、危险或仿冒商品风险作出 5.5 亿欧元罚款决定。', en: 'The Commission assessed AliExpress on risk governance, notice and action, ad and recommender transparency, trader traceability and researcher access before issuing a €550 million decision on illegal, unsafe and counterfeit-product risks.' },
     businessImpact: { zh: '影响商家核验、非法商品下架、广告库、推荐系统、研究者 API 与监测受托人报告。', en: 'Impacts seller verification, illegal-product controls, the ad repository, recommender systems, researcher APIs and monitoring-trustee reporting.' },
     owner: { zh: 'Marketplace Compliance（EU）', en: 'Marketplace Compliance (EU)' },
-    nextAction: { zh: '按承诺清单核验非法商品、商家追溯与研究者访问证据', en: 'Verify illegal-product, trader-traceability and researcher-access evidence against the commitment list' },
+    nextAction: { zh: "跟踪整改实施及审计，保留7月20日罚款决定日，不把12月接受计划算作新处罚。", en: "Track implementation and audit; preserve July 20 fine decision date and avoid counting plan acceptance as a new penalty." },
     keyPoints: [
       { zh: '2024 年 3 月启动正式程序，覆盖多个 DSA 义务组。', en: 'Formal proceedings opened in March 2024 across several DSA obligation groups.' },
       { zh: '2025 年 6 月承诺被欧委会作出绑定，承诺实施期为五年。', en: 'Commitments became binding in June 2025 with a five-year implementation period.' },
       { zh: '2026 年 7 月因非法、危险或仿冒商品风险被罚款 €5.5 亿。', en: 'A €550 million fine was issued in July 2026 over illegal, unsafe and counterfeit-product risks.' },
     ],
     events: [
-      { date: '2026-07-20', label: { zh: '作出 €5.5 亿罚款决定', en: '€550m fine issued' }, description: { zh: '欧委会认定 AliExpress 未充分评估和降低非法、危险及仿冒商品传播风险。', en: 'The Commission found that AliExpress failed to diligently assess and mitigate risks from illegal, unsafe and counterfeit products.' }, kind: 'decision' },
-      { date: '2025-06-18', label: { zh: '承诺被作出绑定', en: 'Commitments made binding' }, description: { zh: '承诺覆盖隐藏链接、举报机制、广告与推荐透明度、商家追溯和研究者数据访问。', en: 'Commitments covered hidden links, notice and action, ad and recommender transparency, trader traceability and researcher access.' }, kind: 'remedy' },
-      { date: '2024-03-14', label: { zh: '启动正式程序', en: 'Formal proceedings opened' }, description: { zh: '欧委会围绕风险治理、内容审核、投诉机制、广告、推荐、商家追溯与数据访问启动程序。', en: 'The Commission opened proceedings into risk governance, content moderation, complaints, ads, recommender systems, trader traceability and data access.' }, kind: 'proceeding' },
+      { event_id: 'ec-aliexpress-2024-action-plan-accepted-2026-12-16', date: '2026-12-16', label: { zh: "欧委会接受整改行动计划", en: "Commission accepts corrective action plan" }, description: { zh: "10月提交的计划获接受；9月4日2027年为实施期限。不是整改已完成或新增罚款。", en: "October-submitted plan accepted; implementation due September 4, 2027. No completed remediation or additional fine is established." }, kind: 'remedy', source_url: 'https://digital-strategy.ec.europa.eu/en/news/aliexpress-outlines-corrective-measures-terminate-breaches-digital-services-act' },
+      { event_id: 'ec-aliexpress-2024-2026-07-20-1', date: '2026-07-20', label: { zh: '作出 €5.5 亿罚款决定', en: '€550m fine issued' }, description: { zh: '欧委会认定 AliExpress 未充分评估和降低非法、危险及仿冒商品传播风险。', en: 'The Commission found that AliExpress failed to diligently assess and mitigate risks from illegal, unsafe and counterfeit products.' }, kind: 'decision' },
+      { event_id: 'ec-aliexpress-2024-2025-06-18-2', date: '2025-06-18', label: { zh: '承诺被作出绑定', en: 'Commitments made binding' }, description: { zh: '承诺覆盖隐藏链接、举报机制、广告与推荐透明度、商家追溯和研究者数据访问。', en: 'Commitments covered hidden links, notice and action, ad and recommender transparency, trader traceability and researcher access.' }, kind: 'remedy' },
+      { event_id: 'ec-aliexpress-2024-2024-03-14-3', date: '2024-03-14', label: { zh: '启动正式程序', en: 'Formal proceedings opened' }, description: { zh: '欧委会围绕风险治理、内容审核、投诉机制、广告、推荐、商家追溯与数据访问启动程序。', en: 'The Commission opened proceedings into risk governance, content moderation, complaints, ads, recommender systems, trader traceability and data access.' }, kind: 'proceeding' },
     ],
     sources: [
-      { label: { zh: '欧委会：AliExpress 罚款 €5.5 亿', en: 'EC: €550m fine for AliExpress' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-fines-aliexpress-eu550-million-breaching-digital-services-act' },
-      { label: { zh: '欧委会：AliExpress 绑定承诺', en: 'EC: binding AliExpress commitments' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-makes-aliexpress-commitments-under-digital-services-act-binding' },
-      { label: { zh: '欧委会：AliExpress 正式程序', en: 'EC: AliExpress formal proceedings' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-aliexpress-under-digital-services-act' },
+      { label: { zh: '欧委会：AliExpress 罚款 €5.5 亿', en: 'EC: €550m fine for AliExpress' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-fines-aliexpress-eu550-million-breaching-digital-services-act', last_verified_at: '2026-11-20' },
+      { label: { zh: '欧委会：AliExpress 绑定承诺', en: 'EC: binding AliExpress commitments' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-makes-aliexpress-commitments-under-digital-services-act-binding', last_verified_at: '2026-11-20' },
+      { label: { zh: '欧委会：AliExpress 正式程序', en: 'EC: AliExpress formal proceedings' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-opens-formal-proceedings-against-aliexpress-under-digital-services-act', last_verified_at: '2026-11-20' },
+      { label: { zh: "欧委会：12月16日接受行动计划", en: "EC: December 16 action plan accepted" }, url: 'https://digital-strategy.ec.europa.eu/en/news/aliexpress-outlines-corrective-measures-terminate-breaches-digital-services-act', last_verified_at: '2026-12-25' },
     ],
   },
   {
@@ -490,6 +504,7 @@ export const cases: DsaCase[] = [
     last_verified_at: DATA_AS_OF,
     stage: { zh: '不合规决定 / 行动计划', en: 'Non-compliance decision / action plan' },
     fine: 200,
+    fine_decision_date: '2026-05-28',
     openedDate: '2024-10-31',
     openedLabel: { zh: '启动正式程序', en: 'Formal proceedings opened' },
     latestDate: '2026-10-26',
@@ -505,9 +520,9 @@ export const cases: DsaCase[] = [
       { zh: '2026 年 10 月行动计划聚焦平台风险分析、指标、内容审核与推荐系统放大风险。', en: 'The October 2026 action plan focuses on platform-specific analysis, metrics, content moderation and recommender amplification risks.' },
     ],
     events: [
-      { date: '2026-10-26', label: { zh: '接受 Temu 行动计划', en: 'Temu action plan accepted' }, description: { zh: '行动计划包含五项措施，并要求在 2026 年 11 月 30 日前完成临时风险评估。', en: 'The five-measure plan requires an interim risk assessment by 30 November 2026.' }, kind: 'remedy' },
-      { date: '2026-05-28', label: { zh: '作出 €2 亿罚款决定', en: '€200m fine issued' }, description: { zh: '欧委会认定 Temu 未充分识别、分析和评估非法商品传播的系统性风险。', en: 'The Commission found that Temu failed to diligently identify, analyse and assess systemic risks from illegal products.' }, kind: 'decision' },
-      { date: '2024-10-31', label: { zh: '启动正式程序', en: 'Formal proceedings opened' }, description: { zh: '程序覆盖非法商品、上瘾式设计、推荐系统和研究者公开数据访问。', en: 'Proceedings covered illegal products, addictive design, recommender systems and researcher access to public data.' }, kind: 'proceeding' },
+      { event_id: 'ec-temu-2024-2026-10-26-1', date: '2026-10-26', label: { zh: '接受 Temu 行动计划', en: 'Temu action plan accepted' }, description: { zh: '行动计划包含五项措施，并要求在 2026 年 11 月 30 日前完成临时风险评估。', en: 'The five-measure plan requires an interim risk assessment by 30 November 2026.' }, kind: 'remedy' },
+      { event_id: 'ec-temu-2024-2026-05-28-2', date: '2026-05-28', label: { zh: '作出 €2 亿罚款决定', en: '€200m fine issued' }, description: { zh: '欧委会认定 Temu 未充分识别、分析和评估非法商品传播的系统性风险。', en: 'The Commission found that Temu failed to diligently identify, analyse and assess systemic risks from illegal products.' }, kind: 'decision' },
+      { event_id: 'ec-temu-2024-2024-10-31-3', date: '2024-10-31', label: { zh: '启动正式程序', en: 'Formal proceedings opened' }, description: { zh: '程序覆盖非法商品、上瘾式设计、推荐系统和研究者公开数据访问。', en: 'Proceedings covered illegal products, addictive design, recommender systems and researcher access to public data.' }, kind: 'proceeding' },
     ],
     sources: [
       { label: { zh: '欧委会：接受 Temu 行动计划', en: 'EC: Temu action plan accepted' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-accepts-temus-action-plan-remedy-breach-digital-services-act' },
@@ -550,8 +565,8 @@ export const cases: DsaCase[] = [
       { zh: '案件与 2025 年跨平台金融诈骗 RFI 相关但保留独立 Booking.com 案件 ID。', en: 'The matter is related to the 2025 cross-platform financial-scams RFI but keeps a distinct Booking.com case ID.' },
     ],
     events: [
-      { date: '2026-10-21', label: { zh: '启动诈骗与广告透明度正式程序', en: 'Formal proceedings opened on scams and ad transparency' }, description: { zh: '欧委会公布调查范围，覆盖诈骗房源、钓鱼和付费提升排序的广告标识。', en: 'The Commission published a scope covering fraudulent listings, phishing and ad labelling for paid boosted ranking.' }, kind: 'proceeding' },
-      { date: '2026-10-21', label: { zh: '建立调查证据清单', en: 'Investigation evidence scope logged' }, description: { zh: '将房源合规、预订数据安全与广告库证据绑定至同一案件记录。', en: 'Listing compliance, reservation-data security and ad-repository evidence were linked to the canonical case record.' }, kind: 'review' },
+      { event_id: 'ec-bookingcom-2026-2026-10-21-1', date: '2026-10-21', label: { zh: '启动诈骗与广告透明度正式程序', en: 'Formal proceedings opened on scams and ad transparency' }, description: { zh: '欧委会公布调查范围，覆盖诈骗房源、钓鱼和付费提升排序的广告标识。', en: 'The Commission published a scope covering fraudulent listings, phishing and ad labelling for paid boosted ranking.' }, kind: 'proceeding' },
+      { event_id: 'ec-bookingcom-2026-2026-10-21-2', date: '2026-10-21', label: { zh: '建立调查证据清单', en: 'Investigation evidence scope logged' }, description: { zh: '将房源合规、预订数据安全与广告库证据绑定至同一案件记录。', en: 'Listing compliance, reservation-data security and ad-repository evidence were linked to the canonical case record.' }, kind: 'review' },
     ],
     sources: [
       { label: { zh: '欧委会：调查 Booking.com 诈骗与欺诈', en: 'EC: Booking.com scams and fraud investigation' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-investigate-how-bookingcom-combats-scams-and-fraud-under-digital-services-act' },
@@ -593,8 +608,8 @@ export const cases: DsaCase[] = [
       { zh: '欧委会认为现有缓解措施未能有效处理身心健康风险。', en: 'The Commission indicated that existing mitigation measures did not effectively address physical and mental health risks.' },
     ],
     events: [
-      { date: '2026-07-10', label: { zh: '发出上瘾式设计初步认定', en: 'Preliminary findings on addictive design issued' }, description: { zh: '欧委会将 Meta 的产品设计与用户、未成年人及易受影响成人健康风险联系起来。', en: 'The Commission linked Meta’s product design to health risks for users, minors and vulnerable adults.' }, kind: 'finding' },
-      { date: '2026-07-10', label: { zh: '锁定推荐系统与交互功能', en: 'Recommender and engagement features scoped' }, description: { zh: '调查范围包括无限滚动、自动播放、推送通知和个性化推荐。', en: 'The scope includes infinite scroll, autoplay, push notifications and personalised recommendations.' }, kind: 'review' },
+      { event_id: 'ec-meta-addictive-design-2026-2026-07-10-1', date: '2026-07-10', label: { zh: '发出上瘾式设计初步认定', en: 'Preliminary findings on addictive design issued' }, description: { zh: '欧委会将 Meta 的产品设计与用户、未成年人及易受影响成人健康风险联系起来。', en: 'The Commission linked Meta’s product design to health risks for users, minors and vulnerable adults.' }, kind: 'finding' },
+      { event_id: 'ec-meta-addictive-design-2026-2026-07-10-2', date: '2026-07-10', label: { zh: '锁定推荐系统与交互功能', en: 'Recommender and engagement features scoped' }, description: { zh: '调查范围包括无限滚动、自动播放、推送通知和个性化推荐。', en: 'The scope includes infinite scroll, autoplay, push notifications and personalised recommendations.' }, kind: 'review' },
     ],
     sources: [
       { label: { zh: '欧委会：Meta 上瘾式设计初步认定', en: 'EC: Meta addictive-design preliminary findings' }, url: 'https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-addictive-design-instagram-and-facebook-breach-digital-services-act' },
@@ -607,7 +622,7 @@ export const designatedEntities: Gatekeeper[] = [
   { name: 'Alphabet', designation: 'VLOP / VLOSE', fined: true, fineTotal: 0, dsc: { zh: '爱尔兰', en: 'Ireland' } },
   { name: 'Apple', designation: 'VLOP', fined: false, fineTotal: 0, dsc: { zh: '爱尔兰', en: 'Ireland' } },
   { name: 'Meta', designation: 'VLOP', fined: false, fineTotal: 0, dsc: { zh: '爱尔兰', en: 'Ireland' } },
-  { name: 'TikTok', designation: 'VLOP', fined: false, fineTotal: 0, dsc: { zh: '爱尔兰', en: 'Ireland' } },
+  { name: 'TikTok', designation: 'VLOP', fined: true, fineTotal: 1910, dsc: { zh: '爱尔兰', en: 'Ireland' } },
   { name: 'Amazon', designation: 'VLOP', fined: false, fineTotal: 0, dsc: { zh: '卢森堡', en: 'Luxembourg' } },
   { name: 'Booking.com', designation: 'VLOP', fined: false, fineTotal: 0, dsc: { zh: '荷兰', en: 'Netherlands' } },
   { name: 'Microsoft', designation: 'VLOP / VLOSE', fined: false, fineTotal: 0, dsc: { zh: '爱尔兰', en: 'Ireland' } },
@@ -653,9 +668,17 @@ export function dedupeCases(items: DsaCase[]): DsaCase[] {
   })
 }
 
+export function fineDecisionDate(item: DsaCase): string | undefined {
+  if (item.fine == null) return undefined
+  return item.fine_decision_date
+}
+
+/** Latest reviewed item, not a claim all cases were rechecked. */
+export const REGISTRY_AS_OF = cases.reduce((latest, item) => item.last_verified_at > latest ? item.last_verified_at : latest, DATA_AS_OF)
+
 export function formatFine(millions: number, language: Language = 'zh'): string {
-  if (language === 'en') return `€${millions >= 1000 ? `${(millions / 1000).toFixed(1)}bn` : `${millions}m`}`
-  if (millions >= 100) return `€${(millions / 100).toFixed(millions % 100 === 0 ? 0 : 1)} 亿`
+  if (language === 'en') return `€${millions >= 1000 ? `${Number((millions / 1000).toFixed(3))}bn` : `${millions}m`}`
+  if (millions >= 100) return `€${Number((millions / 100).toFixed(2))} 亿`
   return `€${millions}00 万`
 }
 

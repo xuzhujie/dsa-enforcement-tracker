@@ -27,7 +27,8 @@ import {
 } from 'lucide-react'
 import {
   CATEGORY_META,
-  DATA_AS_OF,
+  REGISTRY_AS_OF,
+  fineDecisionDate,
   cases,
   calendarItems,
   dedupeCases,
@@ -53,7 +54,7 @@ const UI = {
     portal: '欧盟委员会 · 《数字服务法》（Regulation (EU) 2022/2065）',
     title: 'DSA 执法追踪器',
     subtitle: '聚合欧盟委员会、数字服务协调员、EUR-Lex 与欧盟法院的官方执法进展，并把案件阶段、条款、证据与整改动作放进同一条可核验记录。',
-    dataAsOf: '数据核验截至',
+    dataAsOf: '最近单案核验',
     language: '语言',
     filter: '筛选',
     allTypes: '全部类型',
@@ -77,7 +78,7 @@ const UI = {
     attentionSub: '按阶段、VLOP/VLOSE 状态与整改动作排序，便于下一步人工复核。',
     freshness: '数据新鲜度',
     freshnessSub: '区分人工核验的案件库与官方动态文件。',
-    caseData: '案件主数据核验截至',
+    caseData: '最新单案核验日期',
     updatesData: '官方动态最后更新',
     monitorNote: '动态 feed 仅在内容变化时更新；monitor_runs.json 会记录每次成功或失败运行。',
     updates: '自动监测动态',
@@ -130,7 +131,7 @@ const UI = {
     portal: 'European Commission · Digital Services Act (Regulation (EU) 2022/2065)',
     title: 'DSA Enforcement Tracker',
     subtitle: 'A source-first tracker for official Commission, DSC, EUR-Lex and CJEU developments, connecting case stage, legal basis, evidence and remediation in one verifiable record.',
-    dataAsOf: 'Data verified through',
+    dataAsOf: 'Latest case review',
     language: 'Language',
     filter: 'Filters',
     allTypes: 'All types',
@@ -154,7 +155,7 @@ const UI = {
     attentionSub: 'Prioritised by stage, VLOP/VLOSE status and remediation work.',
     freshness: 'Data freshness',
     freshnessSub: 'Separate manually verified case records from official update files.',
-    caseData: 'Case catalogue verified through',
+    caseData: 'Most recent individual case review',
     updatesData: 'Official updates last changed',
     monitorNote: 'The feed changes only when content changes; monitor_runs.json records every success or failure.',
     updates: 'Automatic source updates',
@@ -265,7 +266,7 @@ function CaseCard({ item, language, onOpenCase }: { item: DsaCase; language: Lan
 function CaseDetailPanel({ item, language, onClose }: { item: DsaCase; language: Language; onClose: () => void }) {
   const copy = UI[language]
   const riskLabel = item.risk_level === 'high' ? copy.highRisk : item.risk_level === 'medium' ? copy.mediumRisk : copy.lowRisk
-  return <section className="case-detail-panel" id="case-detail"><div className="detail-heading"><div><span className="detail-kicker">{copy.detail} · {item.case_id}</span><h2>{text(item.title, language)}</h2><p>{text(item.entity, language)} · {text(item.authority, language)} · {text(item.country, language)}</p></div><button className="detail-close" onClick={onClose} aria-label={copy.close}><X size={18} /></button></div><div className="detail-badges"><span className={`case-badge ${CATEGORY_META[item.category].color}`}>{text(CATEGORY_META[item.category].label, language)}</span><span className="stage-pill">{text(item.stage, language)}</span><Designation value={item.designation} /><span className={`risk-pill risk-${item.risk_level}`}>{riskLabel}</span></div><div className="detail-facts-grid"><div><span>{copy.status}</span><strong>{text(item.status, language)}</strong></div><div><span>{language === 'zh' ? '首次日期' : 'First date'}</span><strong>{formatDate(item.first_date, language)}</strong></div><div><span>{language === 'zh' ? '最新进展' : 'Latest progress'}</span><strong>{formatDate(item.latest_date, language)}</strong></div><div><span>{language === 'zh' ? '罚款' : 'Fine'}</span><strong>{item.fine == null ? '—' : formatFine(item.fine, language)}</strong></div></div><div className="detail-columns"><div><h3>{copy.keyPoints}</h3><ul>{item.keyPoints.map((point, index) => <li key={index}>{text(point, language)}</li>)}</ul><h3>{language === 'zh' ? '核心事实' : 'Core facts'}</h3><p>{text(item.summary, language)}</p></div><div><h3>{copy.impact}</h3><p>{text(item.businessImpact, language)}</p><h3>{copy.evidence}</h3><p>{text(item.evidence_snapshot, language)}</p><div className="detail-next-action"><span>{copy.nextAction}</span><strong>{text(item.nextAction, language)}</strong><small>{text(item.owner, language)}{item.deadline ? ` · ${text(item.deadline, language)}` : ''}</small></div></div></div><div className="detail-events"><h3>{language === 'zh' ? '事件链' : 'Event chain'}</h3><div className="detail-event-list">{item.events.map((event, index) => <div className="detail-event" key={`${event.date}-${index}`}><span>{formatDate(event.date, language)}</span><strong>{text(event.label, language)}</strong><p>{text(event.description, language)}</p></div>)}</div></div><div className="detail-sources"><div><h3>{copy.source}</h3><p>{item.source_type.join(' · ')}</p></div><div className="detail-source-links">{item.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer"><ExternalLink size={13} />{text(source.label, language)}</a>)}</div><small>{language === 'zh' ? '最后核验' : 'Last verified'} · {item.last_verified_at}</small></div></section>
+  return <section className="case-detail-panel" id="case-detail"><div className="detail-heading"><div><span className="detail-kicker">{copy.detail} · {item.case_id}</span><h2>{text(item.title, language)}</h2><p>{text(item.entity, language)} · {text(item.authority, language)} · {text(item.country, language)}</p></div><button className="detail-close" onClick={onClose} aria-label={copy.close}><X size={18} /></button></div><div className="detail-badges"><span className={`case-badge ${CATEGORY_META[item.category].color}`}>{text(CATEGORY_META[item.category].label, language)}</span><span className="stage-pill">{text(item.stage, language)}</span><Designation value={item.designation} /><span className={`risk-pill risk-${item.risk_level}`}>{riskLabel}</span></div><div className="detail-facts-grid"><div><span>{copy.status}</span><strong>{text(item.status, language)}</strong></div><div><span>{language === 'zh' ? '首次日期' : 'First date'}</span><strong>{formatDate(item.first_date, language)}</strong></div><div><span>{language === 'zh' ? '最新进展' : 'Latest progress'}</span><strong>{formatDate(item.latest_date, language)}</strong></div><div><span>{language === 'zh' ? '罚款' : 'Fine'}</span><strong>{item.fine == null ? '—' : formatFine(item.fine, language)}</strong>{fineDecisionDate(item) && <small>{language === 'zh' ? '决定日：' : 'Decision: '}{fineDecisionDate(item)}</small>}</div></div><div className="detail-columns"><div><h3>{copy.keyPoints}</h3><ul>{item.keyPoints.map((point, index) => <li key={index}>{text(point, language)}</li>)}</ul><h3>{language === 'zh' ? '核心事实' : 'Core facts'}</h3><p>{text(item.summary, language)}</p></div><div><h3>{copy.impact}</h3><p>{text(item.businessImpact, language)}</p><h3>{copy.evidence}</h3><p>{text(item.evidence_snapshot, language)}</p><div className="detail-next-action"><span>{copy.nextAction}</span><strong>{text(item.nextAction, language)}</strong><small>{text(item.owner, language)}{item.deadline ? ` · ${text(item.deadline, language)}` : ''}</small></div></div></div><div className="detail-events"><h3>{language === 'zh' ? '事件链' : 'Event chain'}</h3><div className="detail-event-list">{item.events.map((event) => <div className="detail-event" key={event.event_id}><span>{formatDate(event.date, language)}</span><strong>{text(event.label, language)}</strong><p>{text(event.description, language)}</p></div>)}</div></div><div className="detail-sources"><div><h3>{copy.source}</h3><p>{item.source_type.join(' · ')}</p></div><div className="detail-source-links">{item.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer"><ExternalLink size={13} />{text(source.label, language)}</a>)}</div><small>{language === 'zh' ? '最后核验' : 'Last verified'} · {item.last_verified_at}</small></div></section>
 }
 
 function Timeline({ items, language }: { items: DsaCase[]; language: Language }) {
@@ -285,7 +286,7 @@ function Charts({ metrics, language }: { metrics: DashboardMetrics; language: La
 
 function DashboardOverview({ metrics, updates, language }: { metrics: DashboardMetrics; updates: UpdatesData | null; language: Language }) {
   const copy = UI[language]
-  return <div className="dashboard-grid"><section className="attention-panel"><div className="panel-heading"><div><h2>{copy.attention}</h2><p>{copy.attentionSub}</p></div><SearchCheck size={18} /></div>{metrics.attention.slice(0, 5).map((item) => <div className="attention-row" key={item.id}><div className="attention-badges">{item.reasons.map((reason) => <span className="attention-badge" key={reason.en}>{text(reason, language)}</span>)}{item.fine != null && <strong>{formatFine(item.fine, language)}</strong>}</div><div className="attention-title">{text(item.title, language)}</div><div className="attention-meta">{text(item.entity, language)} · {text(item.stage, language)}{item.source && <a href={item.source.url} target="_blank" rel="noreferrer">{copy.official} <ExternalLink size={12} /></a>}</div></div>)}{metrics.attention.length === 0 && <p className="empty-copy">{copy.noCases}</p>}</section><section className="freshness-panel"><div className="panel-heading"><div><h2>{copy.freshness}</h2><p>{copy.freshnessSub}</p></div><Clock3 size={18} /></div><div className="freshness-item"><CalendarDays size={17} /><div><span>{copy.caseData}</span><strong>{formatDate(DATA_AS_OF, language)}</strong></div></div><div className="freshness-item"><RefreshCw size={17} /><div><span>{copy.updatesData}</span><strong>{updates?.updated_at?.slice(0, 10) ?? '—'}</strong></div></div><div className="freshness-note">{copy.monitorNote}</div></section><section className="recent-panel"><div className="panel-heading"><div><h2>{copy.updates}</h2><p>{copy.updatesSub}</p></div><Database size={18} /></div>{updates?.items?.slice(0, 3).map((update) => <div className="recent-row" key={update.link}><span>{update.date}</span><a href={update.link} target="_blank" rel="noreferrer">{language === 'zh' ? update.title_zh ?? update.title : update.title} <ArrowUpRight size={13} /></a></div>)}{(!updates || updates.items.length === 0) && <p className="empty-copy">{copy.noUpdates}</p>}</section></div>
+  return <div className="dashboard-grid"><section className="attention-panel"><div className="panel-heading"><div><h2>{copy.attention}</h2><p>{copy.attentionSub}</p></div><SearchCheck size={18} /></div>{metrics.attention.slice(0, 5).map((item) => <div className="attention-row" key={item.id}><div className="attention-badges">{item.reasons.map((reason) => <span className="attention-badge" key={reason.en}>{text(reason, language)}</span>)}{item.fine != null && <strong>{formatFine(item.fine, language)}</strong>}</div><div className="attention-title">{text(item.title, language)}</div><div className="attention-meta">{text(item.entity, language)} · {text(item.stage, language)}{item.source && <a href={item.source.url} target="_blank" rel="noreferrer">{copy.official} <ExternalLink size={12} /></a>}</div></div>)}{metrics.attention.length === 0 && <p className="empty-copy">{copy.noCases}</p>}</section><section className="freshness-panel"><div className="panel-heading"><div><h2>{copy.freshness}</h2><p>{copy.freshnessSub}</p></div><Clock3 size={18} /></div><div className="freshness-item"><CalendarDays size={17} /><div><span>{copy.caseData}</span><strong>{formatDate(REGISTRY_AS_OF, language)}</strong></div></div><div className="freshness-item"><RefreshCw size={17} /><div><span>{copy.updatesData}</span><strong>{updates?.updated_at?.slice(0, 10) ?? '—'}</strong></div></div><div className="freshness-note">{copy.monitorNote}</div></section><section className="recent-panel"><div className="panel-heading"><div><h2>{copy.updates}</h2><p>{copy.updatesSub}</p></div><Database size={18} /></div>{updates?.items?.slice(0, 3).map((update) => <div className="recent-row" key={update.link}><span>{update.date}</span><a href={update.link} target="_blank" rel="noreferrer">{language === 'zh' ? update.title_zh ?? update.title : update.title} <ArrowUpRight size={13} /></a></div>)}{(!updates || updates.items.length === 0) && <p className="empty-copy">{copy.noUpdates}</p>}</section></div>
 }
 
 function App() {
@@ -381,7 +382,7 @@ function App() {
   return <div className="app-shell">
     <header className="hero">
       <div className="container hero-inner">
-        <div className="hero-top"><div className="eyebrow"><Landmark size={16} /> {copy.portal}</div><div className="hero-tools"><span className="freshness-chip"><CheckCircle2 size={14} /> {copy.dataAsOf} {formatDate(DATA_AS_OF, language)}</span><span className="language-label"><Languages size={14} /> {copy.language}</span><div className="language-toggle"><button className={language === 'zh' ? 'active' : ''} onClick={() => setLanguage('zh')}>中文</button><button className={language === 'en' ? 'active' : ''} onClick={() => setLanguage('en')}>EN</button></div></div></div>
+        <div className="hero-top"><div className="eyebrow"><Landmark size={16} /> {copy.portal}</div><div className="hero-tools"><span className="freshness-chip"><CheckCircle2 size={14} /> {copy.dataAsOf} {formatDate(REGISTRY_AS_OF, language)}</span><span className="language-label"><Languages size={14} /> {copy.language}</span><div className="language-toggle"><button className={language === 'zh' ? 'active' : ''} onClick={() => setLanguage('zh')}>中文</button><button className={language === 'en' ? 'active' : ''} onClick={() => setLanguage('en')}>EN</button></div></div></div>
         <h1>{copy.title}</h1><p className="hero-subtitle">{copy.subtitle}</p>
         <div className="stats-grid">{stats.map((stat) => <StatCard key={stat.label} {...stat} />)}</div>
       </div>
@@ -405,7 +406,7 @@ function App() {
 
       <section className="sources-section"><div className="section-title-row"><div><h2>{copy.sources}</h2><p>{copy.sourceReview}</p></div><Database size={20} /></div><div className="source-grid">{officialSources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer"><strong>{text(source.label, language)} <ArrowUpRight size={14} /></strong><span>{text(source.desc, language)}</span></a>)}</div></section>
     </main>
-    <footer><div className="container footer-inner"><span>DSA Enforcement Tracker · {formatDate(DATA_AS_OF, language)}</span><span>{language === 'zh' ? '仅供研究参考，不构成法律意见；以官方原文为准。' : 'For research only; not legal advice. Check the official source text.'}</span></div></footer>
+    <footer><div className="container footer-inner"><span>DSA Enforcement Tracker · {formatDate(REGISTRY_AS_OF, language)}</span><span>{language === 'zh' ? '仅供研究参考，不构成法律意见；以官方原文为准。' : 'For research only; not legal advice. Check the official source text.'}</span></div></footer>
   </div>
 }
 

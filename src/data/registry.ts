@@ -1,5 +1,6 @@
 import {
-  DATA_AS_OF,
+  REGISTRY_AS_OF,
+  fineDecisionDate,
   calendarItems,
   cases,
   dedupeCases,
@@ -141,11 +142,11 @@ export function dedupeRegistryCases(items: DsaCase[]): DsaCase[] {
   return dedupeCases(items)
 }
 
-export function createRegistryPayload(seed: DsaCase[] = cases, asOf = DATA_AS_OF): RegistryPayload {
+export function createRegistryPayload(seed: DsaCase[] = cases, asOf = REGISTRY_AS_OF): RegistryPayload {
   const enforcementCases = dedupeRegistryCases(seed)
-  const caseEvents: RegistryEvent[] = enforcementCases.flatMap((item) => item.events.map((event, index) => ({
+  const caseEvents: RegistryEvent[] = enforcementCases.flatMap((item) => item.events.map((event) => ({
     ...event,
-    event_id: `${item.case_id}-${event.date}-${index + 1}`,
+    event_id: event.event_id,
     case_id: item.case_id,
   })))
 
@@ -212,7 +213,7 @@ export function createRegistryPayload(seed: DsaCase[] = cases, asOf = DATA_AS_OF
       fine_id: `${item.case_id}-fine`,
       case_id: item.case_id,
       amount_eur_millions: item.fine,
-      decision_date: item.latest_date,
+      decision_date: fineDecisionDate(item) ?? '',
       status: item.status,
     }))
 
@@ -283,6 +284,12 @@ export function validateRegistry(payload: RegistryPayload): string[] {
   checkCaseIds(payload.sources.filter((item): item is RegistrySource & { case_id: string } => Boolean(item.case_id)), 'sources')
   checkCaseIds(payload.review_logs, 'review_logs')
 
+  if (new Set(payload.case_events.map(event => event.event_id)).size !== payload.case_events.length) errors.push('duplicate event_id')
+  if (payload.case_events.some(event => !event.event_id)) errors.push('missing event_id')
+  for (const fine of payload.fines) {
+    const subject = payload.enforcement_cases.find(item => item.case_id === fine.case_id)
+    if (!fine.decision_date || !subject?.events.some(event => event.kind === 'decision' && event.date === fine.decision_date)) errors.push('fine lacks matching decision date: ' + fine.case_id)
+  }
   const sourceUrls = payload.sources.map((item) => item.url)
   if (sourceUrls.some((url) => !url.startsWith('http'))) errors.push('sources contains a non-HTTP URL')
   if (new Set(payload.sources.map((item) => item.source_id)).size !== payload.sources.length) errors.push('sources contains duplicate source_id values')

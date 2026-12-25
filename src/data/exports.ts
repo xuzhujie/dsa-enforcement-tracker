@@ -1,4 +1,4 @@
-import { formatFine, text, type Bilingual, type DsaCase, type Language, type RegulatoryCalendarItem } from './cases'
+import { fineDecisionDate, formatFine, text, type Bilingual, type DsaCase, type Language, type RegulatoryCalendarItem } from './cases'
 
 function searchableValues(item: DsaCase): string[] {
   return [
@@ -32,8 +32,8 @@ export function exportMarkdown(items: DsaCase[], language: Language, exportedAt 
   const sections = items.map((item) => {
     const heading = text(item.title, language)
     const facts = language === 'zh'
-      ? [`- 案件 ID：${item.case_id}`, `- 主体：${text(item.entity, language)}`, `- 主管机关：${text(item.authority, language)}`, `- 当前状态：${text(item.status, language)}`, `- DSA 条款：${item.articles.join('、')}`, `- 风险等级：${item.risk_level}`, `- 首次日期：${item.first_date}`, `- 最新进展：${item.latest_date}`, `- 罚款：${item.fine == null ? '—' : formatFine(item.fine, language)}`, `- 下一步：${text(item.nextAction, language)}`, `- 来源：${item.source_url}`]
-      : [`- Case ID: ${item.case_id}`, `- Entity: ${text(item.entity, language)}`, `- Authority: ${text(item.authority, language)}`, `- Status: ${text(item.status, language)}`, `- DSA articles: ${item.articles.join(', ')}`, `- Risk level: ${item.risk_level}`, `- First date: ${item.first_date}`, `- Latest progress: ${item.latest_date}`, `- Fine: ${item.fine == null ? '—' : formatFine(item.fine, language)}`, `- Next action: ${text(item.nextAction, language)}`, `- Source: ${item.source_url}`]
+      ? [`- 案件 ID：${item.case_id}`, `- 主体：${text(item.entity, language)}`, `- 主管机关：${text(item.authority, language)}`, `- 当前状态：${text(item.status, language)}`, `- DSA 条款：${item.articles.join('、')}`, `- 风险等级：${item.risk_level}`, `- 首次日期：${item.first_date}`, `- 最新进展：${item.latest_date}`, `- 罚款：${item.fine == null ? '—' : formatFine(item.fine, language)}`, `- 罚款决定日：${fineDecisionDate(item) ?? '—'}`, `- 下一步：${text(item.nextAction, language)}`, `- 来源：${item.source_url}`]
+      : [`- Case ID: ${item.case_id}`, `- Entity: ${text(item.entity, language)}`, `- Authority: ${text(item.authority, language)}`, `- Status: ${text(item.status, language)}`, `- DSA articles: ${item.articles.join(', ')}`, `- Risk level: ${item.risk_level}`, `- First date: ${item.first_date}`, `- Latest progress: ${item.latest_date}`, `- Fine: ${item.fine == null ? '—' : formatFine(item.fine, language)}`, `- Fine decision date: ${fineDecisionDate(item) ?? '—'}`, `- Next action: ${text(item.nextAction, language)}`, `- Source: ${item.source_url}`]
     return `\n## ${heading}\n\n${facts.join('\n')}\n\n${text(item.evidence_snapshot, language)}`
   })
   return `${title}${intro}${sections.join('\n')}`
@@ -45,7 +45,7 @@ function csvCell(value: string | number | null): string {
 }
 
 export function exportCsv(items: DsaCase[], language: Language): string {
-  const columns = ['case_id', 'title', 'entity', 'platforms', 'country', 'authority', 'designation', 'case_type', 'articles', 'first_date', 'latest_date', 'status', 'fine_eur_millions', 'risk_level', 'owner', 'next_action', 'deadline', 'source_url', 'source_type', 'evidence_snapshot', 'last_verified_at']
+  const columns = ['case_id', 'title', 'entity', 'platforms', 'country', 'authority', 'designation', 'case_type', 'articles', 'first_date', 'latest_date', 'status', 'fine_eur_millions', 'fine_decision_date', 'risk_level', 'owner', 'next_action', 'deadline', 'source_url', 'source_type', 'evidence_snapshot', 'last_verified_at']
   const rows = items.map((item) => [
     item.case_id,
     text(item.title, language),
@@ -60,6 +60,7 @@ export function exportCsv(items: DsaCase[], language: Language): string {
     item.latest_date,
     text(item.status, language),
     item.fine,
+    fineDecisionDate(item) ?? null,
     item.risk_level,
     text(item.owner, language),
     text(item.nextAction, language),

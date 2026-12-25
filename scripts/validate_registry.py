@@ -79,6 +79,26 @@ def validate_registry_payload(payload: Any) -> list[str]:
     for name in ("case_events", "legal_basis", "remedies_measures", "fines", "compliance_actions", "review_logs"):
         _check_case_refs(payload.get(name), name, case_ids, errors)
 
+    events = payload.get("case_events")
+    if isinstance(events, list):
+        event_ids: set[str] = set()
+        decisions: set[tuple[str, str]] = set()
+        for index, event in enumerate(events):
+            if not isinstance(event, Mapping):
+                continue
+            event_id = event.get("event_id")
+            if not isinstance(event_id, str) or not event_id or event_id in event_ids:
+                errors.append(f"case_events[{index}] has duplicate or missing event_id")
+            else:
+                event_ids.add(event_id)
+            if event.get("kind") == "decision":
+                decisions.add((str(event.get("case_id", "")), str(event.get("date", ""))))
+        fines = payload.get("fines")
+        if isinstance(fines, list):
+            for index, fine in enumerate(fines):
+                if isinstance(fine, Mapping) and (str(fine.get("case_id", "")), str(fine.get("decision_date", ""))) not in decisions:
+                    errors.append(f"fines[{index}] lacks matching decision event")
+
     sources = payload.get("sources")
     if isinstance(sources, list):
         source_ids: set[str] = set()
